@@ -58,12 +58,13 @@ source is available from Debian (`apt-get source nmap=7.95+dfsg-3`).
 - strict validation of `target` (host name, IPv4/IPv6 address, CIDR or octet range; never a
   leading `-`), `ports`, `scripts` (NSE names or categories only), `timing` (0-5) and
   `timeout` (1-3600 s); a refused argument returns `Error: <why>`;
-- `--unprivileged` on every scan, `-sT` instead of `-sS`, `os_detection` removed;
+- `--unprivileged` and `-Pn` on every scan (without raw sockets host discovery is a TCP connect to 80 and 443:
+  a host answering neither counted as down and was never scanned), `-sT` instead of `-sS`, `os_detection` removed;
 - output under `/tmp/nmap-mcp` (the image's root file system is read-only);
 - results kept in memory are bounded (100);
 - the `format_scan_summary` crash above.
 
-### The patch (unified diff against the upstream file, +87 / -68 lines)
+### The patch (unified diff against the upstream file, +90 / -68 lines)
 
 ```diff
 --- a/reconnaissance/nmap-mcp/server.py (FuzzingLabs 0409a54)
@@ -156,7 +157,7 @@ source is available from Debian (`apt-get source nmap=7.95+dfsg-3`).
  
  
  def parse_nmap_xml(xml_path: Path) -> dict[str, Any]:
-@@ -202,22 +262,20 @@
+@@ -202,22 +262,23 @@
          scan_type=scan_type,
          started_at=datetime.now(),
      )
@@ -168,6 +169,9 @@ source is available from Debian (`apt-get source nmap=7.95+dfsg-3`).
 -    cmd = ["nmap", "-oX", str(xml_output), "-oN", str(txt_output)]
 +    # Build nmap command; --unprivileged: never raw sockets (no NET_RAW in the container)
 +    cmd = ["nmap", "--unprivileged", "-oX", str(xml_output), "-oN", str(txt_output)]
++    # -Pn: without raw sockets nmap's host discovery is a TCP connect to 80 and 443, and a host that answers neither
++    # (a firewall, a user-mode network such as pasta) counts as down and is never scanned; scan the ports named.
++    cmd.append("-Pn")
  
      # Add timing template
      cmd.append(f"-T{timing}")
@@ -183,7 +187,7 @@ source is available from Debian (`apt-get source nmap=7.95+dfsg-3`).
      elif scan_type == "script":
          cmd.append("-sC")  # Default scripts
          if scripts:
-@@ -286,7 +344,6 @@
+@@ -286,7 +347,6 @@
  
      finally:
          active_scans.discard(scan_id)
@@ -191,7 +195,7 @@ source is available from Debian (`apt-get source nmap=7.95+dfsg-3`).
  
      return result
  
-@@ -313,11 +370,13 @@
+@@ -313,11 +373,13 @@
                  {
                      "port": p.get("port"),
                      "protocol": p.get("protocol"),
@@ -208,7 +212,7 @@ source is available from Debian (`apt-get source nmap=7.95+dfsg-3`).
              ],
          }
          host_summaries.append(host_summary)
-@@ -337,7 +396,7 @@
+@@ -337,7 +399,7 @@
          Tool(
              name="port_scan",
              description="Scan ports on a target host or network. "
@@ -217,7 +221,7 @@ source is available from Debian (`apt-get source nmap=7.95+dfsg-3`).
              inputSchema={
                  "type": "object",
                  "properties": {
-@@ -390,26 +449,6 @@
+@@ -390,26 +452,6 @@
              },
          ),
          Tool(
@@ -244,7 +248,7 @@ source is available from Debian (`apt-get source nmap=7.95+dfsg-3`).
              name="script_scan",
              description="Run NSE (Nmap Scripting Engine) scripts against target. "
              "Scripts can detect vulnerabilities, gather information, and more.",
-@@ -496,11 +535,11 @@
+@@ -496,11 +538,11 @@
                  ]
  
              result = await run_nmap_scan(
@@ -260,7 +264,7 @@ source is available from Debian (`apt-get source nmap=7.95+dfsg-3`).
              )
  
              return [
-@@ -520,32 +559,10 @@
+@@ -520,32 +562,10 @@
                  ]
  
              result = await run_nmap_scan(
@@ -296,7 +300,7 @@ source is available from Debian (`apt-get source nmap=7.95+dfsg-3`).
              )
  
              return [
-@@ -565,11 +582,11 @@
+@@ -565,11 +585,11 @@
                  ]
  
              result = await run_nmap_scan(
@@ -312,7 +316,7 @@ source is available from Debian (`apt-get source nmap=7.95+dfsg-3`).
              )
  
              return [
-@@ -589,7 +606,7 @@
+@@ -589,7 +609,7 @@
                  ]
  
              result = await run_nmap_scan(
@@ -321,7 +325,7 @@ source is available from Debian (`apt-get source nmap=7.95+dfsg-3`).
                  scan_type="quick",
                  timing=4,
                  timeout=120,
-@@ -603,7 +620,7 @@
+@@ -603,7 +623,7 @@
              ]
  
          elif name == "get_scan_results":
@@ -330,7 +334,7 @@ source is available from Debian (`apt-get source nmap=7.95+dfsg-3`).
              result = scan_results.get(scan_id)
  
              if result:
-@@ -650,6 +667,8 @@
+@@ -650,6 +670,8 @@
          else:
              return [TextContent(type="text", text=f"Unknown tool: {name}")]
  

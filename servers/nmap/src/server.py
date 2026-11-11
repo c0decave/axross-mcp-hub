@@ -267,6 +267,9 @@ async def run_nmap_scan(
 
     # Build nmap command; --unprivileged: never raw sockets (no NET_RAW in the container)
     cmd = ["nmap", "--unprivileged", "-oX", str(xml_output), "-oN", str(txt_output)]
+    # -Pn: without raw sockets nmap's host discovery is a TCP connect to 80 and 443, and a host that answers neither
+    # (a firewall, a user-mode network such as pasta) counts as down and is never scanned; scan the ports named.
+    cmd.append("-Pn")
 
     # Add timing template
     cmd.append(f"-T{timing}")

@@ -106,11 +106,11 @@
     "nmap": {
       "reviewed": true,
       "record": "servers/nmap/PROVENANCE.md",
-      "mcp_code": "servers/nmap/src/server.py (722 lines), the whole MCP server of the image: FuzzingLabs mcp-security-hub reconnaissance/nmap-mcp/server.py at 0409a54, patched; the upstream file was read in full, its findings and the whole patch as a diff are in the record",
+      "mcp_code": "servers/nmap/src/server.py (725 lines), the whole MCP server of the image: FuzzingLabs mcp-security-hub reconnaissance/nmap-mcp/server.py at 0409a54, patched; the upstream file was read in full, its findings and the whole patch as a diff are in the record",
       "files": {
         "Dockerfile": "bba19d8434388d4c3e54954474cb450afc7eb0cdaa1f845f70c707745da38502",
         "requirements.txt": "dc4614924bca247e6c60354a6ae347181fa3b5fdbdc6e54632bbe94730a2f41d",
-        "src/server.py": "995c73c1966eb39d9461b3c46708ee12cd52dac49d29c5774a64fe53bd1a0ab3"
+        "src/server.py": "f6331350e7ad0e6289afe1fca15824c8318f9cdc2d40f65d958eb6ea1c334c06"
       }
     },
     "nuclei": {
