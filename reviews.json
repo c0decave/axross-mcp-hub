@@ -128,8 +128,9 @@
       "record": "servers/radare2/PROVENANCE.md",
       "mcp_code": "r2mcp 1.9.0 (github.com/radareorg/radare2-mcp at 562c0cf2), all 24 files of src/ (6,202 lines of C) plus svc/ and the build files, fetched and built at build time at the pinned commit and patched (patches/0001: open_file takes no URI under -s, no command r2mcp builds has a second line; the patched r2api.inc.c pinned by SHA-256 in the Dockerfile), started with -N and a -e allowlist of the 32 tools of tools.json; every file read in full, file by file with SHA-256, findings and the patch in the record",
       "files": {
-        "Dockerfile": "fe2d34622759f01f4400da11da1486eb2aa8b8136f7edac8edab18d3d6db7a29",
-        "patches/0001-open-file-refuses-uris-commands-stay-one-line.patch": "1e5304824804205b6d321e8ae83ab515a1408fdbb1f350ec01a850295cd35e85"
+        "Dockerfile": "85f7739d968acd34a67a8ae67b707a4648f4711b1cb3e81c41996383a45b6d1b",
+        "patches/0001-open-file-refuses-uris-commands-stay-one-line.patch": "1e5304824804205b6d321e8ae83ab515a1408fdbb1f350ec01a850295cd35e85",
+        "patches/0002-tools-only.patch": "bc95dd3d59a7ec630ffbd3f390b258fb6a3f9fe7ed37bdac32650844258d92e9"
       }
     },
     "sleuthkit": {

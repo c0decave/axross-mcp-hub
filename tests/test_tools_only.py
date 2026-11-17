@@ -95,5 +95,25 @@ class ToolsOnly(unittest.TestCase):
                     self.assertEqual(answer["error"]["code"], -32601, answer)
 
 
+class Radare2ToolsOnly(unittest.TestCase):
+    """r2mcp announced prompts and resources whatever it had (-N loads no prompt; resources/list is always empty):
+    patch 0002 announces neither, its files are checked by SHA-256 and the image build asks initialize."""
+
+    def test_patch_0002_is_applied_and_checked(self):
+        folder = HUB / "servers" / "radare2"
+        self.assertEqual(sorted(p.name for p in (folder / "patches").iterdir()),
+                         ["0001-open-file-refuses-uris-commands-stay-one-line.patch", "0002-tools-only.patch"])
+        patch = (folder / "patches" / "0002-tools-only.patch").read_text()
+        self.assertIn("+\t\t.capabilities = { .tools = true, .prompts = load_prompts, .resources = false },", patch)
+        self.assertIn("+\tif (ss->capabilities.prompts) {", patch)
+        dockerfile = (folder / "Dockerfile").read_text()
+        for name in ("src/r2mcp.c", "src/main.c"):
+            self.assertRegex(dockerfile, r'echo "[0-9a-f]{64}  %s" \| sha256sum --check --strict' % re.escape(name))
+        for text in ('"method":"initialize"', "! grep -q '\"resources\"'", "! grep -q '\"prompts\"'"):
+            self.assertIn(text, dockerfile)
+        digest = __import__("hashlib").sha256((folder / "patches" / "0002-tools-only.patch").read_bytes()).hexdigest()
+        self.assertIn(digest, (folder / "PROVENANCE.md").read_text())
+
+
 if __name__ == "__main__":
     unittest.main()
