@@ -43,3 +43,16 @@ the image is loaded.
 
 **Root:** when axross mounts a folder it runs the container as its root user (`--user=0:0`,
 still without capabilities); tshark then prints a warning about running as root and works.
+
+## Tools only (2026-11-17)
+
+`src/server.py` (now 302 lines) calls `tools_only(mcp)` before `mcp.run("stdio")`: it removes FastMCP's handlers of
+`resources/list`, `resources/read`, `resources/templates/list`, `prompts/list` and `prompts/get`, so the
+`initialize` answer announces the `tools` capability only (FastMCP derives the capabilities from the registered
+handlers, and this server publishes no resource and no prompt). Agents act on an announced capability: Claude Code,
+OpenCode and Pi offer the model resource tools, Hermes four more tools per server, and local models took them for the
+way to the server's tools (sandbox-ai research round 1). A client that asks anyway gets "Method not found" (-32601).
+Nothing else changed: the tools, their arguments and answers are the reviewed ones. The change (12 lines, no import at
+module level, no I/O) was reviewed in full and recorded with `scripts/sign_catalog.py --record-review`. Tested:
+`tests/test_tools_only.py` starts the server as its image does (`python -I -u server.py`) and checks the
+capabilities, `tools/list` against `tools.json` and the refused resource and prompt lists.

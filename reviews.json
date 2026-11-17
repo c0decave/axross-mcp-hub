@@ -25,21 +25,21 @@
     "crtsh": {
       "reviewed": true,
       "record": "servers/crtsh/PROVENANCE.md",
-      "mcp_code": "servers/crtsh/src/server.py (130 lines), the whole MCP server of the image: own server of this repository; written and read in full here, its audit is in the record",
+      "mcp_code": "servers/crtsh/src/server.py (142 lines), the whole MCP server of the image: own server of this repository; written and read in full here, its audit is in the record; tools only since 2026-11-17 (tools_only, PROVENANCE.md)",
       "files": {
         "Dockerfile": "40c9bed675dc45f9c9496aea59a8a9800d0352c57446a97b1f1221b10a36fb87",
         "requirements.txt": "12cad270e326caa0688036ed784767d8b48c9a6ffc9eb28127bb1cba5d26fbe1",
-        "src/server.py": "8e298b9ac9d56ba34f2885f6fc5ca36222f4b38659fac8e24e6f5d3170925e42"
+        "src/server.py": "0c5c3a9ead249eaafad73b3624b321116f5073653cc4265d7ef4de5c4ba8a72f"
       }
     },
     "dnstwist": {
       "reviewed": true,
       "record": "servers/dnstwist/PROVENANCE.md",
-      "mcp_code": "servers/dnstwist/src/server.py (161 lines), the whole MCP server of the image: own server of this repository; written and read in full here, its audit is in the record",
+      "mcp_code": "servers/dnstwist/src/server.py (173 lines), the whole MCP server of the image: own server of this repository; written and read in full here, its audit is in the record; tools only since 2026-11-17 (tools_only, PROVENANCE.md)",
       "files": {
         "Dockerfile": "e1b06f931b6f70476055634a4ad8157fbeb087d8600cb4c3e7746e4cb3db5544",
         "requirements.txt": "80a6dc4359f39d8e190035bb9c4d20fc61ebcee773eef7c5e80c28077e383708",
-        "src/server.py": "ff8f5e9f28602e09cfcf922efe6a96c66cafcfdc78a8f732ae5df90352bdc3c0"
+        "src/server.py": "e9e8d91b7aff0270501755bbb67934d89fd1479878ed8765b8e71e276ddcbda1"
       }
     },
     "exiftool": {
@@ -65,32 +65,32 @@
     "floss": {
       "reviewed": true,
       "record": "servers/floss/PROVENANCE.md",
-      "mcp_code": "servers/floss/src/server.py (174 lines), the whole MCP server of the image: own server of this repository; written and read in full here, its audit is in the record",
+      "mcp_code": "servers/floss/src/server.py (186 lines), the whole MCP server of the image: own server of this repository; written and read in full here, its audit is in the record; tools only since 2026-11-17 (tools_only, PROVENANCE.md)",
       "files": {
         "Dockerfile": "675adb73cde13b403aa9296c276181e8b6581c9b512963776bedfc9b52a063da",
         "requirements-build.txt": "dea9d82f3391261706428365148fda3f655de0949382a3b6d8d1a58d50a43502",
         "requirements.txt": "5a2a4e3d7281906d7b4448da9b9e61779b1ac6d8b425a78dfc50031862d12bee",
-        "src/server.py": "a6f3597f31d03615d3bcd20108936eae5c26acdfb92c5a46ea4794fb750eb669"
+        "src/server.py": "9df1aae0d92cb621a32423844d3568f0bffb5df61da73840c1749b84942cc92b"
       }
     },
     "gitleaks": {
       "reviewed": true,
       "record": "servers/gitleaks/PROVENANCE.md",
-      "mcp_code": "servers/gitleaks/src/server.py (217 lines), the whole MCP server of the image: own server of this repository; written and read in full here, its audit is in the record",
+      "mcp_code": "servers/gitleaks/src/server.py (229 lines), the whole MCP server of the image: own server of this repository; written and read in full here, its audit is in the record; tools only since 2026-11-17 (tools_only, PROVENANCE.md)",
       "files": {
         "Dockerfile": "76fe5978ad2d610f99e2f4502dff00e2e22f0b38fa9f783062c468adedbc340a",
         "requirements.txt": "892d17733e77cf19ae0f6d5ede6dd54b74b4d9c48ed4bcb68e570e6468a9eb66",
-        "src/server.py": "fe7b74660b7ff5751b638d75d494a2aa8240cce662400c2b5a61ae21ddc1b4e1"
+        "src/server.py": "33a290f57981b60411455016b61b4c8fac5f3eeb5ff03f347a8ca6f8bed62602"
       }
     },
     "john": {
       "reviewed": true,
       "record": "servers/john/PROVENANCE.md",
-      "mcp_code": "servers/john/src/server.py (226 lines), the whole MCP server of the image: own server of this repository; written and read in full here, its audit is in the record",
+      "mcp_code": "servers/john/src/server.py (238 lines), the whole MCP server of the image: own server of this repository; written and read in full here, its audit is in the record; tools only since 2026-11-17 (tools_only, PROVENANCE.md)",
       "files": {
         "Dockerfile": "c58039ad6e878f0a6135dbea9adcc13e78c42fff9d38888dcc065f4072910fbe",
         "requirements.txt": "183855794e8026fa34f5ef0606043b79edb08495ea4fcab8501cf8d297e7e398",
-        "src/server.py": "b883e9f5a0c359ffdc8e3251ec06842cd1f1f074e4047564df5de51ca68fd771"
+        "src/server.py": "5ea08d95cd1c2200cb3157f55cd517d3fa0d9b335b25bc9765679d3e56607433"
       }
     },
     "mcpcap": {
@@ -128,18 +128,19 @@
       "record": "servers/radare2/PROVENANCE.md",
       "mcp_code": "r2mcp 1.9.0 (github.com/radareorg/radare2-mcp at 562c0cf2), all 24 files of src/ (6,202 lines of C) plus svc/ and the build files, fetched and built at build time at the pinned commit and patched (patches/0001: open_file takes no URI under -s, no command r2mcp builds has a second line; the patched r2api.inc.c pinned by SHA-256 in the Dockerfile), started with -N and a -e allowlist of the 32 tools of tools.json; every file read in full, file by file with SHA-256, findings and the patch in the record",
       "files": {
-        "Dockerfile": "fe2d34622759f01f4400da11da1486eb2aa8b8136f7edac8edab18d3d6db7a29",
-        "patches/0001-open-file-refuses-uris-commands-stay-one-line.patch": "1e5304824804205b6d321e8ae83ab515a1408fdbb1f350ec01a850295cd35e85"
+        "Dockerfile": "85f7739d968acd34a67a8ae67b707a4648f4711b1cb3e81c41996383a45b6d1b",
+        "patches/0001-open-file-refuses-uris-commands-stay-one-line.patch": "1e5304824804205b6d321e8ae83ab515a1408fdbb1f350ec01a850295cd35e85",
+        "patches/0002-tools-only.patch": "bc95dd3d59a7ec630ffbd3f390b258fb6a3f9fe7ed37bdac32650844258d92e9"
       }
     },
     "sleuthkit": {
       "reviewed": true,
       "record": "servers/sleuthkit/PROVENANCE.md",
-      "mcp_code": "servers/sleuthkit/src/server.py (291 lines), the whole MCP server of the image: own server of this repository; written and read in full here, its audit is in the record",
+      "mcp_code": "servers/sleuthkit/src/server.py (303 lines), the whole MCP server of the image: own server of this repository; written and read in full here, its audit is in the record; tools only since 2026-11-17 (tools_only, PROVENANCE.md)",
       "files": {
         "Dockerfile": "68281bde95b7905380420cbe6f6bf4015ef4c500c84f5a38a6d4b4fee8f22eda",
         "requirements.txt": "1151f616bdf3f43549c4f70af42dbeb0d2768e6d75b7f1ba235ca1861713cb29",
-        "src/server.py": "326d70e949b3d97da5011c21f0e504d26f042f74f6e66a97496150364f804441"
+        "src/server.py": "e6e74edb5521cce5df76e58aeaf05c8548386c88f3b85e42849ed97a3193f914"
       }
     },
     "sqlmap": {
@@ -155,11 +156,11 @@
     "tshark": {
       "reviewed": true,
       "record": "servers/tshark/PROVENANCE.md",
-      "mcp_code": "servers/tshark/src/server.py (290 lines), the whole MCP server of the image: own server of this repository; written and read in full here, its audit is in the record",
+      "mcp_code": "servers/tshark/src/server.py (302 lines), the whole MCP server of the image: own server of this repository; written and read in full here, its audit is in the record; tools only since 2026-11-17 (tools_only, PROVENANCE.md)",
       "files": {
         "Dockerfile": "9dd2d34d44306e419f6c1f57ad2e5b0bdc405fec5646d3c58d109526fd31f82b",
         "requirements.txt": "57d6df8b2dee2330357cb99af05e474671e52c9f8d2edd41267bef58fbe61ef0",
-        "src/server.py": "52d294333ac8509bd26c053d2b6098a234ec8926c7d29cfe3e011962fcd864b3"
+        "src/server.py": "55fcea0e4c99b46b188e8e96175e3eba3867ade2603b5c1b7ebdee6887bd8de3"
       }
     },
     "yara": {
