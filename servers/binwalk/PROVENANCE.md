@@ -286,3 +286,7 @@ contains the fix for the PFS extractor path traversal (CVE-2022-4510, fixed in 2
      async with stdio_server() as (read_stream, write_stream):
          await app.run(read_stream, write_stream, app.create_initialization_options())
 ```
+
+## Updates
+
+- 2026-12-14: `xxd` 2:9.1.1230-2 -> 2:9.1.1230-2+deb13u2 (Debian security update of vim; the old version left the archive and the image no longer built). Only the Dockerfile pin changed; the review was recorded again for it.

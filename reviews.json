@@ -7,7 +7,7 @@
       "record": "servers/binwalk/PROVENANCE.md",
       "mcp_code": "servers/binwalk/src/server.py (729 lines), the whole MCP server of the image: FuzzingLabs mcp-security-hub binary-analysis/binwalk-mcp/server.py at 0409a54, patched; the upstream file was read in full, its findings and the whole patch as a diff are in the record",
       "files": {
-        "Dockerfile": "42eb4c08615b42ce46251ce8859248141d6c9757f275912139fb0f5f03765aa2",
+        "Dockerfile": "979fc0e0d9e38c9dae9ac57139833ee12f80a445172cbc87127b21fa053f57b0",
         "requirements.txt": "09cf1a0d52a94a16810b3f8f7f1fb00d00f98e69283d8837e35cf237fb6f579c",
         "src/server.py": "b642114256765d9909401fd4574273604ae732f8d47774a50230f97b4fedf138"
       }
