@@ -363,8 +363,9 @@ def run_one(server: dict, spec: dict, image: str, opts, st) -> dict:
             rootfs = meta = None
             if runner == "sandbox-ai-bwrap":
                 rootfs, meta = _rootfs_of(name, opts.rootfs_dir)
+            local = [f"{target.host}/{128 if ':' in target.host else 32}"] if target else None
             argv, environment, facts = st.sandbox_ai_argv(runner, opts.sandbox_ai, image, network,
-                                                          mounts, {}, rootfs, meta)
+                                                          mounts, {}, rootfs, meta, allow_private=local)
             report.update(facts)
             report["argv"] = argv
             session = st.Session(argv, None, environment)

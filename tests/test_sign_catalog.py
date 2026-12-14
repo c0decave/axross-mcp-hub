@@ -448,10 +448,12 @@ class AxrossSmokeReports(HubCopy):
         FakeSession.started = []
         seen = {}
 
-        def sandbox_ai_argv(runner_, checkout, image_, network, mounts, env, rootfs_=None, meta=None):
-            seen.update(runner=runner_, image=image_, network=network, mounts=mounts)
+        def sandbox_ai_argv(runner_, checkout, image_, network, mounts, env, rootfs_=None, meta=None,
+                            allow_private=None):
+            seen.update(runner=runner_, image=image_, network=network, mounts=mounts, allow_private=allow_private)
             if os.environ.get("SANDBOX_AI_CHECKOUT") and runner_ == "sandbox-ai-podman":
-                return st.sandbox_ai_argv(runner_, checkout, image_, network, mounts, env, rootfs_, meta)
+                return st.sandbox_ai_argv(runner_, checkout, image_, network, mounts, env, rootfs_, meta,
+                                          allow_private=allow_private)
             return ["sandbox-ai-run"], {}, ({"image": image_} if runner_.endswith("podman")
                                             else {"rootfs_sha256": meta["sha256"]})
 
@@ -467,6 +469,7 @@ class AxrossSmokeReports(HubCopy):
         self.assertEqual(seen["runner"], runner)
         self.assertEqual(seen["image"], image)
         self.assertEqual(seen["network"], "none")
+        self.assertIsNone(seen["allow_private"])  # (yara starts no target: nothing of your network)
         self.assertEqual([target for _, target, _ in seen["mounts"]], ["/work"])
         self.assertEqual(FakeSession.started[0][1], None, "sandbox-ai's own runner: no axross env pipe")
         (self.reports / f"smoke-yara-{runner}.json").write_text(json.dumps(report))
@@ -677,6 +680,28 @@ class SmokeWithSandboxAi(unittest.TestCase):
             self.assertEqual(argv[argv.index("--") + 1:argv.index("--") + 3], ["podman", "run"])
             argv, _, _ = smoke.sandbox_ai_argv("sandbox-ai-podman", checkout, IMAGE, "none", [], {})
             self.assertEqual(argv[:2], ["podman", "run"])  # (no network: no guard)
+        finally:
+            if before is None:
+                os.environ.pop("XDG_CONFIG_HOME", None)
+            else:
+                os.environ["XDG_CONFIG_HOME"] = before
+
+    def test_the_local_target_is_opened_as_a_user_opens_it(self):
+        """sandbox-ai's egress guard keeps a server with network out of your network: the smoke's local target
+        (an address of this machine, --target-host) was refused, so nmap, sqlmap, nuclei and ffuf found nothing
+        (CI run of fd3781a). The smoke opens it as a pentester does (mcp add --allow-private ADDRESS/32)."""
+        import base64
+        smoke = load("smoke_test")
+        checkout = os.environ["SANDBOX_AI_CHECKOUT"]
+        before = os.environ.get("XDG_CONFIG_HOME")
+        try:
+            argv, _, _ = smoke.sandbox_ai_argv("sandbox-ai-podman", checkout, IMAGE, "full", [], {},
+                                               allow_private=["172.17.0.1/32"])
+            config = json.loads(base64.urlsafe_b64decode(argv[argv.index("--internal-egress-guard") + 1]))
+            self.assertEqual(config["allow_private"], ["172.17.0.1/32"])
+            argv, _, _ = smoke.sandbox_ai_argv("sandbox-ai-podman", checkout, IMAGE, "full", [], {})
+            config = json.loads(base64.urlsafe_b64decode(argv[argv.index("--internal-egress-guard") + 1]))
+            self.assertEqual(config["allow_private"], [])  # (no target: nothing of your network)
         finally:
             if before is None:
                 os.environ.pop("XDG_CONFIG_HOME", None)
