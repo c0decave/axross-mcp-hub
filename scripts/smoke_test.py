@@ -144,6 +144,15 @@ def sandbox_ai_argv(runner: str, checkout: str, image: str, network: str, mounts
         # Podman: rootless podman keeps its images below XDG_DATA_HOME too, and a fresh one would not hold the
         # image the workflow has just pulled ("image not known").
         os.environ.setdefault("XDG_DATA_HOME", os.path.join(state, "data"))
+    if network in ("full", "allowlist"):
+        # sandbox-ai (0.2.81 on) keeps a server of the network egress-all to its session unless your defaults say
+        # internet (mcp_egress_default); a smoke run has no session: a defaults file of its own says internet
+        # (read when the network plan is made, its path in the plan, so it stays for the run).
+        config_home = os.path.join(state, "config")
+        os.makedirs(os.path.join(config_home, "sandbox-ai"))
+        with open(os.path.join(config_home, "sandbox-ai", "defaults.json"), "w", encoding="utf-8") as handle:
+            json.dump({"mcp_egress_default": "internet"}, handle)
+        os.environ["XDG_CONFIG_HOME"] = config_home
     mcp = load_module(os.path.join(checkout, "sandbox", "mcp.py"), "sandbox_ai_mcp_for_smoke")
     definition = {"network": "full" if network in ("full", "allowlist") else "none", "env": sorted(env),
                   "mounts": [{"target": target, "host": host, "mode": "rw" if writable else "ro"}
