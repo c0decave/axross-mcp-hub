@@ -137,7 +137,8 @@ def image_command(mcp, definition, name="smoke"):
 
 
 def sandbox_ai_argv(runner: str, checkout: str, image: str, network: str, mounts, env: dict,
-                    rootfs: str | None = None, meta: dict | None = None) -> tuple[list[str], dict, dict]:
+                    rootfs: str | None = None, meta: dict | None = None,
+                    allow_private: list | None = None) -> tuple[list[str], dict, dict]:
     """(argv, environment, facts) of a server started as sandbox-ai starts it: the image with sandbox-ai's own
     run line (``mcp.image_command``, *runner* sandbox-ai-podman), or the rootfs archive *rootfs* with its
     ``rootfs-<name>.json`` *meta* checked, unpacked and run with bwrap (``mcp_rootfs``, sandbox-ai-bwrap).
@@ -162,6 +163,10 @@ def sandbox_ai_argv(runner: str, checkout: str, image: str, network: str, mounts
     definition = {"network": "full" if network in ("full", "allowlist") else "none", "env": sorted(env),
                   "mounts": [{"target": target, "host": host, "mode": "rw" if writable else "ro"}
                              for host, target, writable in mounts]}
+    if allow_private and definition["network"] != "none":
+        # The smoke's local target (an address of this machine): opened as a pentester opens it
+        # (mcp add --allow-private ADDRESS/32) - sandbox-ai's egress guard keeps a server out of your network.
+        definition["allow_private"] = list(allow_private)
     environment = {**os.environ, **env}
     if runner == "sandbox-ai-podman":
         definition = mcp.validated_image({**definition, "image": image}, "smoke")
