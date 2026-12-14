@@ -80,6 +80,24 @@ def report_of(name, runner, image, network="none", **changes):
     return report
 
 
+
+_SAVED_INIT = None
+
+
+def setUpModule():
+    """sandbox-ai's run line takes Podman's --init from the host's catatonit and refuses an image without an init
+    of its own when there is none (Debian's and Ubuntu's podman do not install it). These tests build run lines,
+    they start nothing: name the binary (SANDBOX_AI_INIT_BINARY is taken as given) unless the caller set one."""
+    global _SAVED_INIT
+    _SAVED_INIT = os.environ.get("SANDBOX_AI_INIT_BINARY")
+    if _SAVED_INIT is None:
+        os.environ["SANDBOX_AI_INIT_BINARY"] = "/usr/libexec/podman/catatonit"
+
+
+def tearDownModule():
+    if _SAVED_INIT is None:
+        os.environ.pop("SANDBOX_AI_INIT_BINARY", None)
+
 class HubCopy(unittest.TestCase):
     """A copy of the repository in which only yara is published (with a rootfs), and a throwaway signing key."""
 
@@ -451,7 +469,8 @@ class AxrossSmokeReports(HubCopy):
         if os.environ.get("SANDBOX_AI_CHECKOUT"):
             self.assertEqual(podman["argv"][:2], ["podman", "run"])
             self.assertIn("--network=none", podman["argv"])
-            self.assertTrue(any(a.endswith(":/work:ro") for a in podman["argv"]), podman["argv"])
+            # (":ro" or, since sandbox-ai 0.2.8x, ":ro,bind": a bind mount whatever the folder is)
+            self.assertTrue(any(re.search(r":/work:ro(,bind)?$", a) for a in podman["argv"]), podman["argv"])
         self.assertEqual(self.run_sign(), 1, "the Bubblewrap report is missing")
         bwrap = self.run_spec("sandbox-ai-bwrap")
         self.assertEqual(bwrap["rootfs_sha256"], SHA)
@@ -631,8 +650,10 @@ class SmokeWithSandboxAi(unittest.TestCase):
                                                      [(str(folder), "/work", False)], {})
             self.assertEqual(argv[:2], ["podman", "run"])
             for flag in ("--cap-drop=ALL", "--read-only", "--security-opt=no-new-privileges", "--network=none",
-                         "--user=0:0", f"--volume={folder}:/work:ro"):
+                         "--user=0:0"):
                 self.assertIn(flag, argv)
+            # (":ro" or, since sandbox-ai 0.2.8x, ":ro,bind")
+            self.assertTrue({f"--volume={folder}:/work:ro", f"--volume={folder}:/work:ro,bind"} & set(argv), argv)
             self.assertEqual(argv[-1], IMAGE)
             self.assertEqual(facts, {"image": IMAGE})
             buffer = io.BytesIO()
