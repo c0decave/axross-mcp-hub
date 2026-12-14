@@ -98,6 +98,16 @@ def tearDownModule():
     if _SAVED_INIT is None:
         os.environ.pop("SANDBOX_AI_INIT_BINARY", None)
 
+
+def load_from(checkout, name):
+    """sandbox-ai's module NAME from CHECKOUT, by its path (sandbox/ never goes on sys.path: its mcp.py would
+    shadow the MCP SDK for the other tests)."""
+    folder = os.path.join(checkout, "sandbox")
+    spec = importlib.util.spec_from_file_location(f"sandbox_ai_{name}_for_tests", os.path.join(folder, f"{name}.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
 class HubCopy(unittest.TestCase):
     """A copy of the repository in which only yara is published (with a rootfs), and a throwaway signing key."""
 
@@ -633,6 +643,25 @@ class SmokeWithSandboxAi(unittest.TestCase):
         finally:
             if before is not None:
                 os.environ["XDG_DATA_HOME"] = before
+
+    def test_a_server_with_network_goes_to_the_internet(self):
+        """sandbox-ai 0.2.81 keeps an MCP server of the network egress-all to its session unless your defaults say
+        internet (mcp_egress_default): a smoke run has no session, so crt.sh was not even resolved (CI run of
+        354950e). The smoke says internet in a defaults file of its own; a server without network gets none."""
+        smoke = load("smoke_test")
+        checkout = os.environ["SANDBOX_AI_CHECKOUT"]
+        before = os.environ.get("XDG_CONFIG_HOME")
+        try:
+            _, env, _ = smoke.sandbox_ai_argv("sandbox-ai-podman", checkout, IMAGE, "full", [], {})
+            defaults = Path(env["XDG_CONFIG_HOME"]) / "sandbox-ai" / "defaults.json"
+            self.assertEqual(json.loads(defaults.read_text())["mcp_egress_default"], "internet")
+            egress = load_from(checkout, "mcp_egress")
+            self.assertEqual(egress.settings(path=str(defaults))["egress"], "internet")
+        finally:
+            if before is None:
+                os.environ.pop("XDG_CONFIG_HOME", None)
+            else:
+                os.environ["XDG_CONFIG_HOME"] = before
 
     def test_the_run_lines_are_sandbox_ais(self):
         import hashlib
