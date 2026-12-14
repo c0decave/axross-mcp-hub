@@ -211,11 +211,13 @@ jobs:
           grep -q '^def image_command' sandbox-ai/sandbox/mcp.py
           git -C sandbox-ai log -1 --format='sandbox-ai %H %s'
 
-      - name: Bubblewrap, slirp4netns, pasta
+      - name: Bubblewrap, slirp4netns, pasta, catatonit
         if: github.event_name != 'pull_request'
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q bubblewrap slirp4netns passt
+          # catatonit: Podman's --init, which sandbox-ai's run line takes from the host for an image without an
+          # init of its own (Ubuntu's podman does not pull it in; without it sandbox-ai refuses such a server).
+          sudo apt-get install -y -q bubblewrap slirp4netns passt catatonit
           # Ubuntu 24.04 keeps unprivileged user namespaces from bwrap unless this is off.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           bwrap --version

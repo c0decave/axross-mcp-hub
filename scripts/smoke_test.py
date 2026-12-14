@@ -123,6 +123,14 @@ def load_module(path, name):
     return module
 
 
+def image_command(mcp, definition, name="smoke"):
+    """sandbox-ai's podman run line for DEFINITION: from its network plan (mcp.server_network, the one way a
+    sandbox-ai since 0.1.94 builds it), or from the definition itself for an older checkout."""
+    if hasattr(mcp, "server_network"):
+        return mcp.image_command(mcp.server_network(name, definition))
+    return mcp.image_command(definition)
+
+
 def sandbox_ai_argv(runner: str, checkout: str, image: str, network: str, mounts, env: dict,
                     rootfs: str | None = None, meta: dict | None = None) -> tuple[list[str], dict, dict]:
     """(argv, environment, facts) of a server started as sandbox-ai starts it: the image with sandbox-ai's own
@@ -143,7 +151,7 @@ def sandbox_ai_argv(runner: str, checkout: str, image: str, network: str, mounts
     environment = {**os.environ, **env}
     if runner == "sandbox-ai-podman":
         definition = mcp.validated_image({**definition, "image": image}, "smoke")
-        return mcp.image_command(definition), environment, {"image": image}
+        return image_command(mcp, definition), environment, {"image": image}
     if runner != "sandbox-ai-bwrap":
         raise ValueError(f"runner: sandbox-ai-podman or sandbox-ai-bwrap, not {runner}")
     rootfs_module = mcp.rootfs_module()
@@ -154,6 +162,10 @@ def sandbox_ai_argv(runner: str, checkout: str, image: str, network: str, mounts
         "user": meta.get("user", 65534), "workdir": meta.get("workdir", "/tmp"), "env": meta.get("env", {})}},
         "smoke")
     checked = os.path.join(state, "definition.json")
+    # As sandbox-ai's mcp start writes it: with the egress rules of the server's network plan, which mcp_rootfs loads
+    # into each connection's namespace (a sandbox-ai with egress rules refuses a server with network without them).
+    if hasattr(mcp, "server_network"):
+        definition = {**definition, "egress": mcp.server_network("smoke", definition).get("egress")}
     with open(checked, "w", encoding="utf-8") as handle:
         json.dump(definition, handle)
     return rootfs_module.bwrap_command(checked, definition), environment, {"rootfs_sha256": meta["sha256"]}
