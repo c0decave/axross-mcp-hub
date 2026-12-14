@@ -1,4 +1,4 @@
-"""scripts/bump_nuclei.py: the bi-weekly nuclei bump.
+"""scripts/bump_nuclei.py and .github/workflows/upstream.yml: the bi-weekly nuclei bump.
 
 The script takes the newest nuclei and nuclei-templates releases that are at least --min-age-days old, the per-arch
 SHA-256 from the release's checksums file and the commit of the templates tag, and rewrites the pins in place. No
@@ -294,6 +294,44 @@ class Rewrite(unittest.TestCase):
         code, _, err = self.run_main(Api([], []))
         self.assertEqual(code, 1)
         self.assertTrue(err)
+
+
+class UpstreamWorkflow(unittest.TestCase):
+    """.github/workflows/upstream.yml (read as text): weekly, nuclei every second week, a PR and a build run."""
+
+    def setUp(self):
+        self.text = (ROOT / ".github/workflows/upstream.yml").read_text()
+        self.build = (ROOT / ".github/workflows/build.yml").read_text()
+
+    def test_weekly_and_by_hand(self):
+        self.assertRegex(self.text, r'(?m)^  schedule:\n    - cron: "\d+ \d+ \* \* 1"')
+        self.assertRegex(self.text, r"(?m)^  workflow_dispatch:\n    inputs:\n      force:")
+
+    def test_nuclei_every_second_week(self):
+        self.assertRegex(self.text, r"(?m)^  nuclei:$")
+        self.assertIn("date -u +%V", self.text)
+        self.assertIn("% 2", self.text)
+        self.assertIn("inputs.force", self.text)
+
+    def test_the_bump_a_pr_and_a_build(self):
+        self.assertIn("python3 scripts/bump_nuclei.py", self.text)
+        self.assertIn('branch="bump/nuclei-$(date -u +%Y-%m-%d)"', self.text)
+        self.assertIn("gh pr create", self.text)
+        self.assertIn("--record-review nuclei", self.text)
+        self.assertIn('gh workflow run build.yml --ref "$branch"', self.text)
+        for permission in ("contents: write", "pull-requests: write", "actions: write"):
+            self.assertIn(permission, self.text)
+
+    def test_actions_pinned_as_build_yml_pins_them(self):
+        uses = re.findall(r"(?m)^\s*(?:- )?uses: (\S+)@(\S+) # (v\S+)$", self.text)
+        self.assertTrue(uses)
+        build_uses = dict((name, (sha, tag)) for name, sha, tag in
+                          re.findall(r"(?m)^\s*(?:- )?uses: (\S+)@(\S+) # (v\S+)$", self.build))
+        for name, sha, tag in uses:
+            self.assertRegex(sha, r"^[0-9a-f]{40}$")
+            self.assertEqual(build_uses.get(name), (sha, tag), f"{name}: the pin of build.yml")
+        self.assertEqual({name for name, _, _ in uses}, {"actions/checkout"}, "no other action")
+        self.assertEqual(len(re.findall(r"(?m)^\s*(?:- )?uses: ", self.text)), len(uses), "every action pinned")
 
 
 if __name__ == "__main__":

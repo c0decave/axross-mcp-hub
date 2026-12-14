@@ -1,0 +1,128 @@
+name: upstream
+
+# Upstream releases, checked every Monday (build.yml rebuilds every image an hour later).
+#
+# nuclei (every second week: even ISO weeks, or started by hand with "force"): scripts/bump_nuclei.py raises
+# servers/nuclei to the newest nuclei and nuclei-templates releases at least 14 days old (release archives by
+# their published SHA-256, the templates by commit). When something changed, the job commits to the branch
+# bump/nuclei-DATE, starts build.yml on it (pushes and PRs made with the job's token start no workflow) and
+# opens a PR. Nothing is merged, reviewed or signed here: the maintainer reviews the diff, records the review
+# (scripts/sign_catalog.py --record-review nuclei), merges and signs the catalog of main's run locally
+# (docs/SIGNING.md). The image keeps nuclei's update check off: updates come only this way.
+#
+# The repository setting "Allow GitHub Actions to create and approve pull requests" must be on for the PR.
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"   # Monday 04:17 UTC
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Bump nuclei now, also in an odd week"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: upstream
+  cancel-in-progress: false
+
+jobs:
+  nuclei:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write        # the branch bump/nuclei-DATE
+      pull-requests: write   # its PR
+      actions: write         # build.yml started on that branch
+    steps:
+      - name: Due (even ISO week, or forced)
+        id: week
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          week=$(date -u +%V)
+          if [ "${FORCE}" = "true" ] || [ $((10#${week} % 2)) -eq 0 ]; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "due=false" >> "$GITHUB_OUTPUT"
+            echo "ISO week ${week} is odd: nuclei is bumped in even weeks (run by hand with force to bump now)"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.week.outputs.due == 'true'
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: The newest releases at least 14 days old
+        id: bump
+        if: steps.week.outputs.due == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # API rate limit only; sent to api.github.com
+        run: |
+          set +e
+          python3 scripts/bump_nuclei.py --min-age-days 14 > "${RUNNER_TEMP}/bump.txt"
+          code=$?
+          set -e
+          cat "${RUNNER_TEMP}/bump.txt"
+          case "${code}" in
+            0) echo "changed=true" >> "$GITHUB_OUTPUT" ;;
+            3) echo "changed=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::scripts/bump_nuclei.py failed (exit ${code}): see the log above"; exit 1 ;;
+          esac
+
+      - name: Hub tests with the new pins
+        if: steps.bump.outputs.changed == 'true'
+        run: python3 -m unittest discover -s tests
+
+      - name: Branch, build run and PR
+        if: steps.bump.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          branch="bump/nuclei-$(date -u +%Y-%m-%d)"
+          title="Bump $(grep -- ' -> ' "${RUNNER_TEMP}/bump.txt" | sed 's/^- //; s/ (.*//' | paste -sd ';' - | sed 's/;/; /g')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add servers/nuclei/Dockerfile servers/nuclei/PROVENANCE.md README.md
+          { echo "${title}"; echo; cat "${RUNNER_TEMP}/bump.txt"; } > "${RUNNER_TEMP}/commit.txt"
+          git commit -q -F "${RUNNER_TEMP}/commit.txt"
+          # The checkout keeps no credentials: the job's token for this push only.
+          auth=$(printf 'x-access-token:%s' "${GH_TOKEN}" | base64 -w0)
+          echo "::add-mask::${auth}"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" \
+            push --force origin "HEAD:refs/heads/$branch"
+
+          # Pushes and PRs made with GITHUB_TOKEN start no workflow: build, smoke and Trivy on the branch.
+          gh workflow run build.yml --ref "$branch"
+
+          {
+            echo "Automatic bump by \`.github/workflows/upstream.yml\` (\`scripts/bump_nuclei.py --min-age-days 14\`):"
+            echo
+            cat "${RUNNER_TEMP}/bump.txt"
+            echo
+            echo "build.yml was started on \`$branch\` (build, smoke spec, Trivy); its checks show here."
+            echo
+            echo "**The maintainer must review this before merging:**"
+            echo
+            echo "1. Review the diff (the pinned release archives and the templates commit; the upstream release notes)."
+            echo "2. On this branch: \`python3 scripts/sign_catalog.py --record-review nuclei\`, commit \`reviews.json\`."
+            echo "   Until then nuclei stays pending in every CI catalog (its Dockerfile changed since its review)."
+            echo "3. Merge into main and push; sign the catalog of main's CI run locally (docs/SIGNING.md, steps 2 to 5)."
+          } > "${RUNNER_TEMP}/body.md"
+          number=$(gh pr list --head "$branch" --state open --json number -q '.[].number' | head -1)
+          if [ -n "${number}" ]; then
+            gh pr edit "${number}" --title "${title}" --body-file "${RUNNER_TEMP}/body.md"
+          else
+            gh pr create --base main --head "$branch" --title "${title}" --body-file "${RUNNER_TEMP}/body.md" || {
+              echo "::error::no PR (is \"Allow GitHub Actions to create and approve pull requests\" on?): the branch $branch is pushed, open its PR by hand"
+              exit 1
+            }
+          fi
+          # An older bump PR still open is superseded by this one.
+          gh pr list --state open --json number,headRefName -q '.[] | "\(.number) \(.headRefName)"' \
+            | awk -v b="$branch" '$2 ~ /^bump\/nuclei-/ && $2 != b {print $1}' \
+            | while read -r old; do gh pr close "${old}" --delete-branch --comment "Superseded by $branch."; done

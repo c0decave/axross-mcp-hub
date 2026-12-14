@@ -550,6 +550,18 @@ class WorkflowMakesTheReports(unittest.TestCase):
             if re.match(r"\s*(- )?uses: ", line):
                 self.assertRegex(line, r"@[0-9a-f]{40} # v\d", line)
 
+    def test_weekly_rebuild_makes_the_catalog_as_a_push_does(self):
+        workflow = (ROOT / ".github/workflows/build.yml").read_text()
+        self.assertRegex(workflow, r'(?m)^  schedule:\n    - cron: "\d+ \d+ \* \* 1"', "rebuilt every week")
+        # A scheduled run is a run of main: the conditions name pull_request and the ref, never push.
+        self.assertNotRegex(workflow, r"event_name\s*==\s*'push'")
+        catalog = re.search(r"(?ms)^  catalog:\n.*?^    if: >-\n(.*?)^    runs-on:", workflow)
+        self.assertIsNotNone(catalog)
+        condition = " ".join(catalog[1].split())
+        self.assertIn("github.event_name != 'pull_request'", condition)
+        self.assertIn("github.ref == 'refs/heads/main'", condition)
+        self.assertNotIn("schedule", condition)
+
 
 class RootfsFacts(unittest.TestCase):
     def test_what_runs_it(self):

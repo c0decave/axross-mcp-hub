@@ -15,7 +15,8 @@ name: build
 # scripts/sign_catalog.py, which refuses unless every published server is reviewed and its
 # reports passed for exactly its digest, then commit catalog.json, rootfs.json, digests.json and
 # the .sig files (docs/SIGNING.md). The repository variable SANDBOX_AI_REF picks sandbox-ai's
-# branch, tag or commit (default main).
+# branch, tag or commit (default main). It runs on pushes to main, PRs, by hand (upstream.yml starts it on
+# its bump/nuclei-DATE branches) and every Monday (schedule: a run of main, as a push).
 
 on:
   push:
@@ -33,6 +34,10 @@ on:
       - "*.md"
   pull_request:
   workflow_dispatch:
+  # Every Monday every image again (an hour after upstream.yml's check): built, smoke-tested and scanned with
+  # the week's Trivy data, pushed; a run of main like a push, so its catalog job makes the ci-catalog.
+  schedule:
+    - cron: "17 5 * * 1"   # Monday 05:17 UTC
 
 permissions:
   contents: write   # the rootfs archives and the ci-catalog pre-release are release assets
