@@ -94,6 +94,23 @@ uploads them with all smoke reports as the artifact `catalog` (reports in its fo
 pre-release `ci-catalog-RUN` (the reports as `ci-digests.tar.gz`; only the newest run's is kept), which is
 reachable where the artifact storage is not.
 
+## Automatic updates
+
+- **Weekly rebuild** (`build.yml`, Monday 05:17 UTC): every image built, smoke-tested, Trivy-scanned (the week's
+  data) and pushed, like a push to `main`; its `ci-catalog-RUN` replaces the older one. Sign it as below
+  when it should be published (the Dockerfiles pin everything, so mainly the scan is new).
+- **nuclei every second week** (`upstream.yml`, Monday 04:17 UTC, even ISO weeks; by hand with `force`):
+  `scripts/bump_nuclei.py` raises nuclei and nuclei-templates to their newest releases at least 14 days old
+  (archives by their published SHA-256, templates by commit, never older than the pin). On a change it pushes
+  `bump/nuclei-DATE`, starts `build.yml` there and opens a PR. Nothing in the image updates itself
+  (`-disable-update-check`, read-only image).
+- **Your step for a bump PR:** review the diff (and the upstream release notes), then on its branch
+  `python3 scripts/sign_catalog.py --record-review nuclei` and commit `reviews.json` (otherwise nuclei stays
+  pending), merge into `main`, push, and sign that run's catalog locally (steps 2 to 5 below).
+- Needs the repository setting "Allow GitHub Actions to create and approve pull requests". GitHub stops
+  scheduled workflows after 60 days without activity in the repository; re-enable them in the Actions tab.
+- By hand: `python3 scripts/bump_nuclei.py --check` (exit 0: an update is due, 3: current).
+
 ## What `sign_catalog.py` checks
 
 It refuses unless `catalog.json` and `rootfs.json` are what `servers/*/server.json` and `digests.json` give
