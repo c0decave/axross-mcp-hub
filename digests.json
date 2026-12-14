@@ -1,31 +1,31 @@
 {
   "comment": "Digests of the images ghcr.io/c0decave/axross-mcp-<name>, written by scripts/make_catalog.py --ci-digests <digest files of a CI run> --write-digests. null = not published yet: catalog.json then carries that entry without a digest and axross refuses it.",
   "images": {
-    "binwalk": "sha256:95c8e286aa634d3b2db6078c7457c89ae80358af4e0882977ee2cc4efbd7d623",
-    "capa": "sha256:a3e2b1ea6622a15352d11cbd661888ee5e7983878cda81350a045ff19170fb6a",
-    "crtsh": null,
-    "dnstwist": "sha256:6796a60528fd0dfc4e71a78fb6700af55dab7396d6923620aa6b8a91db5cc1ff",
-    "exiftool": "sha256:2607d31de39a8901650957b3810f2d45cdba034b6d0d0e4114df2670f6925d65",
-    "ffuf": "sha256:e5390759eebdb8c747e9cc646de6e0a0d88943ab056cf1d034e6416013835bdd",
-    "floss": "sha256:7c6fe12ba4a0f5941dabb7c75f2fcb4e62fcd2d1442efc90670c8f08a7860953",
-    "gitleaks": "sha256:8718349cf7fd0be466e5f304118c07f3e15a939d106b76b54e558dade4fcfeb3",
-    "john": "sha256:ba35ab2fad47036b72ca4cfa6af7c955ff4ada6d2e664a15d940243a2ea5f7c0",
-    "mcpcap": "sha256:0763b5f4a50745ba100f6a997266a1f40d35ad6507ff8e532f34ee1d696814f4",
-    "nmap": null,
-    "nuclei": "sha256:ee88adc942943250a148fe00730f563646d01d38779f663615289a9965d72f14",
-    "radare2": "sha256:cfa49731fd1f5e4df31ede27d8cba8276f469660b23567350453515445ba13e3",
-    "sleuthkit": "sha256:fb9bfebd814193205d35f39135f32848d1b88c7e2964658518cac631c1543c6b",
-    "sqlmap": "sha256:8bdad4aabf4caf9722f936e8432dea5bd0525be496281d7ea2b1bd51bcf39565",
-    "tshark": "sha256:26af9d5d9326feefe80b6cfaee9b131dd8485ec7ee8d32dbbc3f5fbb70656d9a",
-    "yara": "sha256:c28aa0117e472cd47471dc651fd613e1a646ef4cefb2c67d0131c79c881f5044"
+    "binwalk": "sha256:33df9f9ecf4b4cf81cc231adccaf2f9971f91d5ef1ba2c2cf190db67911b6c24",
+    "capa": "sha256:d7515e500ed68188726b1fddef6b2f2770b398b6d641202efefdb1dc9286b1ae",
+    "crtsh": "sha256:6d3bb3ce1581b1f365d912d48b4731e680be5ada111212535b518233ddbe7ae5",
+    "dnstwist": "sha256:3b1bfd3685e666f676e2af1ef86af778c0b852ddf630fa446aabeb4a78e56f93",
+    "exiftool": "sha256:8b9beed6eebcbdc33b8739907dcc5bdc3697ec0df511d097103d4af78ee4c6b3",
+    "ffuf": "sha256:1262d1281e54036976a6c12b883661b0e94ec8dadae30bbcd0c0494fbf15915f",
+    "floss": "sha256:f51363d0b098f13e82049b7e11d34dceb6efa1316f7f94db28236ee31f7fe360",
+    "gitleaks": "sha256:b1c996f0ed302fab0b9a9c0102e75b2bf9ff9aacc6ddb0f422ede618fe195cbd",
+    "john": "sha256:1c251e0299ab47e41939662c2ff66d12a98900e8d07860c803ebc63a59a153a5",
+    "mcpcap": "sha256:8d03b526fabbb364727a76a177b0e26bdaf0c04288ed5f6a00541a9db9819e1a",
+    "nmap": "sha256:f373e74726a034b210db9fdb47c8f9aa6876a1cbc3973c5c7e3f8ca35ac06d8e",
+    "nuclei": "sha256:276bdfa382e68adca4431b70667c832888c522806d0203b7765d92f688107d01",
+    "radare2": "sha256:429905a9c64d202353e38110a0e705460f30c7c61968c4ab6a3365fc1ea7fb28",
+    "sleuthkit": "sha256:2349fb8812cb3e78d0092fd38e36c11d679fc7314215b9b50ef79e5c24095bf2",
+    "sqlmap": "sha256:012cc112156f37a82528b9fa0b2e719ecea8abd1dbb66d98b7ac572a4a79a7c1",
+    "tshark": "sha256:e9c54ff3c70aaeb008f8e189355412795fcecead730e08b39e2f062b007cd258",
+    "yara": "sha256:45869291c822ef55b1b31d7e410ecdc1bbdaff6f85cd2d6b086f3730d60379ef"
   },
   "rootfs": {
     "binwalk": {
       "name": "binwalk",
-      "image": "ghcr.io/c0decave/axross-mcp-binwalk@sha256:95c8e286aa634d3b2db6078c7457c89ae80358af4e0882977ee2cc4efbd7d623",
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-binwalk-edcd0e9d04be/rootfs-binwalk.tar.gz",
-      "sha256": "edcd0e9d04be32e08b5a956a2575e11d737c137376e034a0218c49a59b422723",
-      "size": 58875718,
+      "image": "ghcr.io/c0decave/axross-mcp-binwalk@sha256:33df9f9ecf4b4cf81cc231adccaf2f9971f91d5ef1ba2c2cf190db67911b6c24",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-binwalk-653c74ae2070/rootfs-binwalk.tar.gz",
+      "sha256": "653c74ae20702228ebaf1f8a90c223e0c6af3b0040602f619f6caa0fcc9da850",
+      "size": 58878206,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -42,10 +42,10 @@
     },
     "capa": {
       "name": "capa",
-      "image": "ghcr.io/c0decave/axross-mcp-capa@sha256:a3e2b1ea6622a15352d11cbd661888ee5e7983878cda81350a045ff19170fb6a",
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-capa-c435264d0470/rootfs-capa.tar.gz",
-      "sha256": "c435264d047084d3009edfa3087abef86c6800c40682b6db76def615a7788fd6",
-      "size": 102865698,
+      "image": "ghcr.io/c0decave/axross-mcp-capa@sha256:d7515e500ed68188726b1fddef6b2f2770b398b6d641202efefdb1dc9286b1ae",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-capa-08057133b675/rootfs-capa.tar.gz",
+      "sha256": "08057133b675e922ea84be02061e93458532e4985874b921671daa9419143135",
+      "size": 102868172,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -62,12 +62,31 @@
         "CAPA_OUTPUT_DIR": "/tmp/capa-mcp"
       }
     },
+    "crtsh": {
+      "name": "crtsh",
+      "image": "ghcr.io/c0decave/axross-mcp-crtsh@sha256:6d3bb3ce1581b1f365d912d48b4731e680be5ada111212535b518233ddbe7ae5",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-crtsh-6137d26215a8/rootfs-crtsh.tar.gz",
+      "sha256": "6137d26215a8e9a971592d5c942616cdcf84764420fa87f87026ffafef9ba650",
+      "size": 54838894,
+      "entrypoint": [
+        "/opt/venv/bin/python",
+        "-I",
+        "-u",
+        "/opt/mcp/server.py"
+      ],
+      "user": 10001,
+      "workdir": "/tmp",
+      "env": {
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME": "/tmp"
+      }
+    },
     "dnstwist": {
       "name": "dnstwist",
-      "image": "ghcr.io/c0decave/axross-mcp-dnstwist@sha256:6796a60528fd0dfc4e71a78fb6700af55dab7396d6923620aa6b8a91db5cc1ff",
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-dnstwist-a1048a96eeed/rootfs-dnstwist.tar.gz",
-      "sha256": "a1048a96eeedc375e4848cc6853fc3a9b83945b49355f795d06f0ddf14fc3316",
-      "size": 55624821,
+      "image": "ghcr.io/c0decave/axross-mcp-dnstwist@sha256:3b1bfd3685e666f676e2af1ef86af778c0b852ddf630fa446aabeb4a78e56f93",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-dnstwist-89a2234febff/rootfs-dnstwist.tar.gz",
+      "sha256": "89a2234febff0b51cd45e4b4d414955d1d9329784aec999d5e540d9508ac5fe5",
+      "size": 55629340,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -83,10 +102,10 @@
     },
     "exiftool": {
       "name": "exiftool",
-      "image": "ghcr.io/c0decave/axross-mcp-exiftool@sha256:2607d31de39a8901650957b3810f2d45cdba034b6d0d0e4114df2670f6925d65",
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-exiftool-0adf208c1cc2/rootfs-exiftool.tar.gz",
-      "sha256": "0adf208c1cc2e5725a1acf577657e5efb1c9739a1acfe271a2e9f8a846f898e9",
-      "size": 71923559,
+      "image": "ghcr.io/c0decave/axross-mcp-exiftool@sha256:8b9beed6eebcbdc33b8739907dcc5bdc3697ec0df511d097103d4af78ee4c6b3",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-exiftool-ad0dcecd5a08/rootfs-exiftool.tar.gz",
+      "sha256": "ad0dcecd5a087cbf39ab1ee9d3fa377e6215fe2641d07ffe4ebbb21d98449795",
+      "size": 71914882,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -100,12 +119,33 @@
         "HOME": "/tmp"
       }
     },
+    "ffuf": {
+      "name": "ffuf",
+      "image": "ghcr.io/c0decave/axross-mcp-ffuf@sha256:1262d1281e54036976a6c12b883661b0e94ec8dadae30bbcd0c0494fbf15915f",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-ffuf-5286a3cce590/rootfs-ffuf.tar.gz",
+      "sha256": "5286a3cce5907cd5da002ff006e515f575d321a1fdd0e32d21f2ae39984e33c7",
+      "size": 58898014,
+      "entrypoint": [
+        "/opt/venv/bin/python",
+        "-I",
+        "-u",
+        "/opt/mcp/server.py"
+      ],
+      "user": 10001,
+      "workdir": "/tmp",
+      "env": {
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME": "/tmp",
+        "FFUF_OUTPUT_DIR": "/tmp/ffuf-mcp",
+        "FFUF_WORDLISTS_DIR": "/opt/wordlists"
+      }
+    },
     "floss": {
       "name": "floss",
-      "image": "ghcr.io/c0decave/axross-mcp-floss@sha256:7c6fe12ba4a0f5941dabb7c75f2fcb4e62fcd2d1442efc90670c8f08a7860953",
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-floss-ec3f6f309fdb/rootfs-floss.tar.gz",
-      "sha256": "ec3f6f309fdb78ab8ef5f88bd3a873fbc8a07b85f6a82e51d77b9c96c96c42a5",
-      "size": 91464490,
+      "image": "ghcr.io/c0decave/axross-mcp-floss@sha256:f51363d0b098f13e82049b7e11d34dceb6efa1316f7f94db28236ee31f7fe360",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-floss-b69b3dbeca94/rootfs-floss.tar.gz",
+      "sha256": "b69b3dbeca94ff2b8838b914aecba184b6868bc6b1dc71781eccc0b7c31cb3da",
+      "size": 91473996,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -121,10 +161,10 @@
     },
     "gitleaks": {
       "name": "gitleaks",
-      "image": "ghcr.io/c0decave/axross-mcp-gitleaks@sha256:8718349cf7fd0be466e5f304118c07f3e15a939d106b76b54e558dade4fcfeb3",
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-gitleaks-bf30560b421c/rootfs-gitleaks.tar.gz",
-      "sha256": "bf30560b421c38e7361503dfead27e3ad988767963f3dbdfc3c0a86be72a63d7",
-      "size": 95244385,
+      "image": "ghcr.io/c0decave/axross-mcp-gitleaks@sha256:b1c996f0ed302fab0b9a9c0102e75b2bf9ff9aacc6ddb0f422ede618fe195cbd",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-gitleaks-237c6c5a8c2a/rootfs-gitleaks.tar.gz",
+      "sha256": "237c6c5a8c2ac81baf71f40868be9dfa94c4c9feaca7bc3b79daeb76ee44c2e7",
+      "size": 95256085,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -140,10 +180,10 @@
     },
     "john": {
       "name": "john",
-      "image": "ghcr.io/c0decave/axross-mcp-john@sha256:ba35ab2fad47036b72ca4cfa6af7c955ff4ada6d2e664a15d940243a2ea5f7c0",
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-john-1f0b5f4ef60b/rootfs-john.tar.gz",
-      "sha256": "1f0b5f4ef60be3202d828504dd758a8960fde5f7bfccbc0043674eaa542fd93d",
-      "size": 111693572,
+      "image": "ghcr.io/c0decave/axross-mcp-john@sha256:1c251e0299ab47e41939662c2ff66d12a98900e8d07860c803ebc63a59a153a5",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-john-2bb5f489ff52/rootfs-john.tar.gz",
+      "sha256": "2bb5f489ff52ab0ccbc5ba39d5f7ff2ceb665ca22faeeaa825353e919b715133",
+      "size": 111702143,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -160,10 +200,10 @@
     },
     "mcpcap": {
       "name": "mcpcap",
-      "image": "ghcr.io/c0decave/axross-mcp-mcpcap@sha256:0763b5f4a50745ba100f6a997266a1f40d35ad6507ff8e532f34ee1d696814f4",
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-mcpcap-538e62761837/rootfs-mcpcap.tar.gz",
-      "sha256": "538e627618377d2bebc9d589cad2c9ef044970b39e6253dae8a90c7c68f74a11",
-      "size": 76359772,
+      "image": "ghcr.io/c0decave/axross-mcp-mcpcap@sha256:8d03b526fabbb364727a76a177b0e26bdaf0c04288ed5f6a00541a9db9819e1a",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-mcpcap-62fc0f4f20d5/rootfs-mcpcap.tar.gz",
+      "sha256": "62fc0f4f20d52f14ea1d618f710b2a5e7f698a958d6f10fa764fb367f3e5c75e",
+      "size": 76367283,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -178,12 +218,53 @@
         "HOME": "/tmp"
       }
     },
+    "nmap": {
+      "name": "nmap",
+      "image": "ghcr.io/c0decave/axross-mcp-nmap@sha256:f373e74726a034b210db9fdb47c8f9aa6876a1cbc3973c5c7e3f8ca35ac06d8e",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-nmap-8750bd930129/rootfs-nmap.tar.gz",
+      "sha256": "8750bd93012935a20467253d78009d105b8f7bbc132ba46e13a73f9683af422f",
+      "size": 62156565,
+      "entrypoint": [
+        "/opt/venv/bin/python",
+        "-I",
+        "-u",
+        "/opt/mcp/server.py"
+      ],
+      "user": 10001,
+      "workdir": "/tmp",
+      "env": {
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME": "/tmp",
+        "NMAP_OUTPUT_DIR": "/tmp/nmap-mcp"
+      }
+    },
+    "nuclei": {
+      "name": "nuclei",
+      "image": "ghcr.io/c0decave/axross-mcp-nuclei@sha256:276bdfa382e68adca4431b70667c832888c522806d0203b7765d92f688107d01",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-nuclei-6d9dced206d9/rootfs-nuclei.tar.gz",
+      "sha256": "6d9dced206d9683ffd48a84d55d64ff0394f1dc81f31eb139c1813b48a806f97",
+      "size": 110065925,
+      "entrypoint": [
+        "/opt/venv/bin/python",
+        "-I",
+        "-u",
+        "/opt/mcp/server.py"
+      ],
+      "user": 10001,
+      "workdir": "/tmp",
+      "env": {
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME": "/tmp",
+        "NUCLEI_TEMPLATES_PATH": "/opt/nuclei-templates",
+        "NUCLEI_OUTPUT_DIR": "/tmp/nuclei-mcp"
+      }
+    },
     "sleuthkit": {
       "name": "sleuthkit",
-      "image": "ghcr.io/c0decave/axross-mcp-sleuthkit@sha256:fb9bfebd814193205d35f39135f32848d1b88c7e2964658518cac631c1543c6b",
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-sleuthkit-3de8f37561ee/rootfs-sleuthkit.tar.gz",
-      "sha256": "3de8f37561ee78bf12f6ec809bc68c0d0aa670b0f8357de71d94bb4f41321149",
-      "size": 76894579,
+      "image": "ghcr.io/c0decave/axross-mcp-sleuthkit@sha256:2349fb8812cb3e78d0092fd38e36c11d679fc7314215b9b50ef79e5c24095bf2",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-sleuthkit-659e9d847ac8/rootfs-sleuthkit.tar.gz",
+      "sha256": "659e9d847ac8a2281322078f18e4e74846ea052e9c47f6ae49a60e1a40869e11",
+      "size": 76903416,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -197,12 +278,33 @@
         "HOME": "/tmp"
       }
     },
+    "sqlmap": {
+      "name": "sqlmap",
+      "image": "ghcr.io/c0decave/axross-mcp-sqlmap@sha256:012cc112156f37a82528b9fa0b2e719ecea8abd1dbb66d98b7ac572a4a79a7c1",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-sqlmap-0ed3009f1ac5/rootfs-sqlmap.tar.gz",
+      "sha256": "0ed3009f1ac5604feed65abb481efbbd17359ce57392b43f23a81a7471639c8d",
+      "size": 66615982,
+      "entrypoint": [
+        "/opt/venv/bin/python",
+        "-I",
+        "-u",
+        "/opt/mcp/server.py"
+      ],
+      "user": 10001,
+      "workdir": "/tmp",
+      "env": {
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME": "/tmp",
+        "SQLMAP_PATH": "/opt/sqlmap/sqlmap.py",
+        "SQLMAP_OUTPUT_DIR": "/tmp/sqlmap-mcp"
+      }
+    },
     "tshark": {
       "name": "tshark",
-      "image": "ghcr.io/c0decave/axross-mcp-tshark@sha256:26af9d5d9326feefe80b6cfaee9b131dd8485ec7ee8d32dbbc3f5fbb70656d9a",
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-tshark-0d3fa21aa3f3/rootfs-tshark.tar.gz",
-      "sha256": "0d3fa21aa3f3f5e0f1b014bc7b4bd41909b976f7305268a1c685f33278d60784",
-      "size": 99911086,
+      "image": "ghcr.io/c0decave/axross-mcp-tshark@sha256:e9c54ff3c70aaeb008f8e189355412795fcecead730e08b39e2f062b007cd258",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-tshark-bd4bd1c5bbd7/rootfs-tshark.tar.gz",
+      "sha256": "bd4bd1c5bbd7d2e2bf670bbf8b09d19d226b92f561b700e4b79931aab01de6d7",
+      "size": 99899143,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -218,10 +320,10 @@
     },
     "yara": {
       "name": "yara",
-      "image": "ghcr.io/c0decave/axross-mcp-yara@sha256:c28aa0117e472cd47471dc651fd613e1a646ef4cefb2c67d0131c79c881f5044",
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-yara-924574b616c7/rootfs-yara.tar.gz",
-      "sha256": "924574b616c7f334d164c2d7cb88e4ef5c63d83e75773ff77e87f8b63d159eb7",
-      "size": 56346130,
+      "image": "ghcr.io/c0decave/axross-mcp-yara@sha256:45869291c822ef55b1b31d7e410ecdc1bbdaff6f85cd2d6b086f3730d60379ef",
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-yara-b9f0a7263202/rootfs-yara.tar.gz",
+      "sha256": "b9f0a72632026647aa03650b9ab6a81c06ff3c81c160eeecad03fd2418a91f8c",
+      "size": 56355645,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",

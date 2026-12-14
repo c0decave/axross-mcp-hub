@@ -2,9 +2,9 @@
   "version": 1,
   "rootfs": {
     "binwalk": {
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-binwalk-edcd0e9d04be/rootfs-binwalk.tar.gz",
-      "sha256": "edcd0e9d04be32e08b5a956a2575e11d737c137376e034a0218c49a59b422723",
-      "size": 58875718,
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-binwalk-653c74ae2070/rootfs-binwalk.tar.gz",
+      "sha256": "653c74ae20702228ebaf1f8a90c223e0c6af3b0040602f619f6caa0fcc9da850",
+      "size": 58878206,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -20,9 +20,9 @@
       }
     },
     "capa": {
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-capa-c435264d0470/rootfs-capa.tar.gz",
-      "sha256": "c435264d047084d3009edfa3087abef86c6800c40682b6db76def615a7788fd6",
-      "size": 102865698,
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-capa-08057133b675/rootfs-capa.tar.gz",
+      "sha256": "08057133b675e922ea84be02061e93458532e4985874b921671daa9419143135",
+      "size": 102868172,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -39,10 +39,27 @@
         "CAPA_OUTPUT_DIR": "/tmp/capa-mcp"
       }
     },
+    "crtsh": {
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-crtsh-6137d26215a8/rootfs-crtsh.tar.gz",
+      "sha256": "6137d26215a8e9a971592d5c942616cdcf84764420fa87f87026ffafef9ba650",
+      "size": 54838894,
+      "entrypoint": [
+        "/opt/venv/bin/python",
+        "-I",
+        "-u",
+        "/opt/mcp/server.py"
+      ],
+      "user": 10001,
+      "workdir": "/tmp",
+      "env": {
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME": "/tmp"
+      }
+    },
     "dnstwist": {
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-dnstwist-a1048a96eeed/rootfs-dnstwist.tar.gz",
-      "sha256": "a1048a96eeedc375e4848cc6853fc3a9b83945b49355f795d06f0ddf14fc3316",
-      "size": 55624821,
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-dnstwist-89a2234febff/rootfs-dnstwist.tar.gz",
+      "sha256": "89a2234febff0b51cd45e4b4d414955d1d9329784aec999d5e540d9508ac5fe5",
+      "size": 55629340,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -57,9 +74,9 @@
       }
     },
     "exiftool": {
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-exiftool-0adf208c1cc2/rootfs-exiftool.tar.gz",
-      "sha256": "0adf208c1cc2e5725a1acf577657e5efb1c9739a1acfe271a2e9f8a846f898e9",
-      "size": 71923559,
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-exiftool-ad0dcecd5a08/rootfs-exiftool.tar.gz",
+      "sha256": "ad0dcecd5a087cbf39ab1ee9d3fa377e6215fe2641d07ffe4ebbb21d98449795",
+      "size": 71914882,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -73,10 +90,29 @@
         "HOME": "/tmp"
       }
     },
+    "ffuf": {
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-ffuf-5286a3cce590/rootfs-ffuf.tar.gz",
+      "sha256": "5286a3cce5907cd5da002ff006e515f575d321a1fdd0e32d21f2ae39984e33c7",
+      "size": 58898014,
+      "entrypoint": [
+        "/opt/venv/bin/python",
+        "-I",
+        "-u",
+        "/opt/mcp/server.py"
+      ],
+      "user": 10001,
+      "workdir": "/tmp",
+      "env": {
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME": "/tmp",
+        "FFUF_OUTPUT_DIR": "/tmp/ffuf-mcp",
+        "FFUF_WORDLISTS_DIR": "/opt/wordlists"
+      }
+    },
     "floss": {
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-floss-ec3f6f309fdb/rootfs-floss.tar.gz",
-      "sha256": "ec3f6f309fdb78ab8ef5f88bd3a873fbc8a07b85f6a82e51d77b9c96c96c42a5",
-      "size": 91464490,
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-floss-b69b3dbeca94/rootfs-floss.tar.gz",
+      "sha256": "b69b3dbeca94ff2b8838b914aecba184b6868bc6b1dc71781eccc0b7c31cb3da",
+      "size": 91473996,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -91,9 +127,9 @@
       }
     },
     "gitleaks": {
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-gitleaks-bf30560b421c/rootfs-gitleaks.tar.gz",
-      "sha256": "bf30560b421c38e7361503dfead27e3ad988767963f3dbdfc3c0a86be72a63d7",
-      "size": 95244385,
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-gitleaks-237c6c5a8c2a/rootfs-gitleaks.tar.gz",
+      "sha256": "237c6c5a8c2ac81baf71f40868be9dfa94c4c9feaca7bc3b79daeb76ee44c2e7",
+      "size": 95256085,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -108,9 +144,9 @@
       }
     },
     "john": {
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-john-1f0b5f4ef60b/rootfs-john.tar.gz",
-      "sha256": "1f0b5f4ef60be3202d828504dd758a8960fde5f7bfccbc0043674eaa542fd93d",
-      "size": 111693572,
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-john-2bb5f489ff52/rootfs-john.tar.gz",
+      "sha256": "2bb5f489ff52ab0ccbc5ba39d5f7ff2ceb665ca22faeeaa825353e919b715133",
+      "size": 111702143,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -126,9 +162,9 @@
       }
     },
     "mcpcap": {
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-mcpcap-538e62761837/rootfs-mcpcap.tar.gz",
-      "sha256": "538e627618377d2bebc9d589cad2c9ef044970b39e6253dae8a90c7c68f74a11",
-      "size": 76359772,
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-mcpcap-62fc0f4f20d5/rootfs-mcpcap.tar.gz",
+      "sha256": "62fc0f4f20d52f14ea1d618f710b2a5e7f698a958d6f10fa764fb367f3e5c75e",
+      "size": 76367283,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -143,10 +179,47 @@
         "HOME": "/tmp"
       }
     },
+    "nmap": {
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-nmap-8750bd930129/rootfs-nmap.tar.gz",
+      "sha256": "8750bd93012935a20467253d78009d105b8f7bbc132ba46e13a73f9683af422f",
+      "size": 62156565,
+      "entrypoint": [
+        "/opt/venv/bin/python",
+        "-I",
+        "-u",
+        "/opt/mcp/server.py"
+      ],
+      "user": 10001,
+      "workdir": "/tmp",
+      "env": {
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME": "/tmp",
+        "NMAP_OUTPUT_DIR": "/tmp/nmap-mcp"
+      }
+    },
+    "nuclei": {
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-nuclei-6d9dced206d9/rootfs-nuclei.tar.gz",
+      "sha256": "6d9dced206d9683ffd48a84d55d64ff0394f1dc81f31eb139c1813b48a806f97",
+      "size": 110065925,
+      "entrypoint": [
+        "/opt/venv/bin/python",
+        "-I",
+        "-u",
+        "/opt/mcp/server.py"
+      ],
+      "user": 10001,
+      "workdir": "/tmp",
+      "env": {
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME": "/tmp",
+        "NUCLEI_TEMPLATES_PATH": "/opt/nuclei-templates",
+        "NUCLEI_OUTPUT_DIR": "/tmp/nuclei-mcp"
+      }
+    },
     "sleuthkit": {
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-sleuthkit-3de8f37561ee/rootfs-sleuthkit.tar.gz",
-      "sha256": "3de8f37561ee78bf12f6ec809bc68c0d0aa670b0f8357de71d94bb4f41321149",
-      "size": 76894579,
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-sleuthkit-659e9d847ac8/rootfs-sleuthkit.tar.gz",
+      "sha256": "659e9d847ac8a2281322078f18e4e74846ea052e9c47f6ae49a60e1a40869e11",
+      "size": 76903416,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -160,10 +233,29 @@
         "HOME": "/tmp"
       }
     },
+    "sqlmap": {
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-sqlmap-0ed3009f1ac5/rootfs-sqlmap.tar.gz",
+      "sha256": "0ed3009f1ac5604feed65abb481efbbd17359ce57392b43f23a81a7471639c8d",
+      "size": 66615982,
+      "entrypoint": [
+        "/opt/venv/bin/python",
+        "-I",
+        "-u",
+        "/opt/mcp/server.py"
+      ],
+      "user": 10001,
+      "workdir": "/tmp",
+      "env": {
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME": "/tmp",
+        "SQLMAP_PATH": "/opt/sqlmap/sqlmap.py",
+        "SQLMAP_OUTPUT_DIR": "/tmp/sqlmap-mcp"
+      }
+    },
     "tshark": {
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-tshark-0d3fa21aa3f3/rootfs-tshark.tar.gz",
-      "sha256": "0d3fa21aa3f3f5e0f1b014bc7b4bd41909b976f7305268a1c685f33278d60784",
-      "size": 99911086,
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-tshark-bd4bd1c5bbd7/rootfs-tshark.tar.gz",
+      "sha256": "bd4bd1c5bbd7d2e2bf670bbf8b09d19d226b92f561b700e4b79931aab01de6d7",
+      "size": 99899143,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",
@@ -178,9 +270,9 @@
       }
     },
     "yara": {
-      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-yara-924574b616c7/rootfs-yara.tar.gz",
-      "sha256": "924574b616c7f334d164c2d7cb88e4ef5c63d83e75773ff77e87f8b63d159eb7",
-      "size": 56346130,
+      "url": "https://github.com/c0decave/axross-mcp-hub/releases/download/rootfs-yara-b9f0a7263202/rootfs-yara.tar.gz",
+      "sha256": "b9f0a72632026647aa03650b9ab6a81c06ff3c81c160eeecad03fd2418a91f8c",
+      "size": 56355645,
       "entrypoint": [
         "/opt/venv/bin/python",
         "-I",

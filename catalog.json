@@ -2,12 +2,8 @@
   "schema": "axross-mcp-catalog",
   "version": 1,
   "title": "axross-mcp-hub",
-  "description": "Curated, audited, container-packaged MCP servers for authorized security work (reverse engineering, firmware and forensics, network recon, web, OSINT, secrets, password cracking), built by https://github.com/c0decave/axross-mcp-hub and pinned by digest. PENDING: these images have no published digest yet. axross refuses every entry without a digest; scripts/make_catalog.py fills them from the first CI run.",
-  "state": "pending-digests",
-  "pending": [
-    "crtsh",
-    "nmap"
-  ],
+  "description": "Curated, audited, container-packaged MCP servers for authorized security work (reverse engineering, firmware and forensics, network recon, web, OSINT, secrets, password cracking), built by https://github.com/c0decave/axross-mcp-hub and pinned by digest.",
+  "state": "pinned",
   "entries": [
     {
       "id": "hub:binwalk",
@@ -28,7 +24,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-binwalk",
       "tag": "latest",
-      "digest": "sha256:95c8e286aa634d3b2db6078c7457c89ae80358af4e0882977ee2cc4efbd7d623",
+      "digest": "sha256:33df9f9ecf4b4cf81cc231adccaf2f9971f91d5ef1ba2c2cf190db67911b6c24",
       "mounts": [
         {
           "target": "/work",
@@ -62,7 +58,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-capa",
       "tag": "latest",
-      "digest": "sha256:a3e2b1ea6622a15352d11cbd661888ee5e7983878cda81350a045ff19170fb6a",
+      "digest": "sha256:d7515e500ed68188726b1fddef6b2f2770b398b6d641202efefdb1dc9286b1ae",
       "mounts": [
         {
           "target": "/work",
@@ -93,6 +89,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-crtsh",
       "tag": "latest",
+      "digest": "sha256:6d3bb3ce1581b1f365d912d48b4731e680be5ada111212535b518233ddbe7ae5",
       "network": "allowlist",
       "hosts": [
         "crt.sh:443"
@@ -118,7 +115,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-dnstwist",
       "tag": "latest",
-      "digest": "sha256:6796a60528fd0dfc4e71a78fb6700af55dab7396d6923620aa6b8a91db5cc1ff",
+      "digest": "sha256:3b1bfd3685e666f676e2af1ef86af778c0b852ddf630fa446aabeb4a78e56f93",
       "network": "full",
       "notes": "Without network dnstwist_permutations still works; dnstwist_scan then reports every domain as unresolved."
     },
@@ -142,7 +139,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-exiftool",
       "tag": "latest",
-      "digest": "sha256:2607d31de39a8901650957b3810f2d45cdba034b6d0d0e4114df2670f6925d65",
+      "digest": "sha256:8b9beed6eebcbdc33b8739907dcc5bdc3697ec0df511d097103d4af78ee4c6b3",
       "mounts": [
         {
           "target": "/work",
@@ -173,7 +170,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-ffuf",
       "tag": "latest",
-      "digest": "sha256:e5390759eebdb8c747e9cc646de6e0a0d88943ab056cf1d034e6416013835bdd",
+      "digest": "sha256:1262d1281e54036976a6c12b883661b0e94ec8dadae30bbcd0c0494fbf15915f",
       "mounts": [
         {
           "target": "/work",
@@ -203,7 +200,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-floss",
       "tag": "latest",
-      "digest": "sha256:7c6fe12ba4a0f5941dabb7c75f2fcb4e62fcd2d1442efc90670c8f08a7860953",
+      "digest": "sha256:f51363d0b098f13e82049b7e11d34dceb6efa1316f7f94db28236ee31f7fe360",
       "mounts": [
         {
           "target": "/work",
@@ -234,7 +231,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-gitleaks",
       "tag": "latest",
-      "digest": "sha256:8718349cf7fd0be466e5f304118c07f3e15a939d106b76b54e558dade4fcfeb3",
+      "digest": "sha256:b1c996f0ed302fab0b9a9c0102e75b2bf9ff9aacc6ddb0f422ede618fe195cbd",
       "mounts": [
         {
           "target": "/work",
@@ -265,7 +262,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-john",
       "tag": "latest",
-      "digest": "sha256:ba35ab2fad47036b72ca4cfa6af7c955ff4ada6d2e664a15d940243a2ea5f7c0",
+      "digest": "sha256:1c251e0299ab47e41939662c2ff66d12a98900e8d07860c803ebc63a59a153a5",
       "mounts": [
         {
           "target": "/work",
@@ -294,7 +291,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-mcpcap",
       "tag": "latest",
-      "digest": "sha256:0763b5f4a50745ba100f6a997266a1f40d35ad6507ff8e532f34ee1d696814f4",
+      "digest": "sha256:8d03b526fabbb364727a76a177b0e26bdaf0c04288ed5f6a00541a9db9819e1a",
       "mounts": [
         {
           "target": "/work",
@@ -324,6 +321,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-nmap",
       "tag": "latest",
+      "digest": "sha256:f373e74726a034b210db9fdb47c8f9aa6876a1cbc3973c5c7e3f8ca35ac06d8e",
       "network": "full",
       "notes": "TCP connect scans only: axross grants the container no NET_RAW, so SYN, UDP and OS-detection scans are not offered. Scan only systems you are authorized to test."
     },
@@ -346,7 +344,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-nuclei",
       "tag": "latest",
-      "digest": "sha256:ee88adc942943250a148fe00730f563646d01d38779f663615289a9965d72f14",
+      "digest": "sha256:276bdfa382e68adca4431b70667c832888c522806d0203b7765d92f688107d01",
       "network": "full",
       "notes": "Interactsh (out-of-band callbacks through a third-party server) and template updates are off. A scan with every template can exceed axross's 512 MiB memory limit: prefer categories, tags or severities. Scan only systems you are authorized to test."
     },
@@ -369,7 +367,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-radare2",
       "tag": "latest",
-      "digest": "sha256:cfa49731fd1f5e4df31ede27d8cba8276f469660b23567350453515445ba13e3",
+      "digest": "sha256:429905a9c64d202353e38110a0e705460f30c7c61968c4ab6a3365fc1ea7fb28",
       "mounts": [
         {
           "target": "/work",
@@ -400,7 +398,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-sleuthkit",
       "tag": "latest",
-      "digest": "sha256:fb9bfebd814193205d35f39135f32848d1b88c7e2964658518cac631c1543c6b",
+      "digest": "sha256:2349fb8812cb3e78d0092fd38e36c11d679fc7314215b9b50ef79e5c24095bf2",
       "mounts": [
         {
           "target": "/work",
@@ -434,7 +432,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-sqlmap",
       "tag": "latest",
-      "digest": "sha256:8bdad4aabf4caf9722f936e8432dea5bd0525be496281d7ea2b1bd51bcf39565",
+      "digest": "sha256:012cc112156f37a82528b9fa0b2e719ecea8abd1dbb66d98b7ac572a4a79a7c1",
       "network": "full",
       "notes": "sqlmap changes data on the target only through what you ask for (dump reads). Test only systems you are authorized to test."
     },
@@ -458,7 +456,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-tshark",
       "tag": "latest",
-      "digest": "sha256:26af9d5d9326feefe80b6cfaee9b131dd8485ec7ee8d32dbbc3f5fbb70656d9a",
+      "digest": "sha256:e9c54ff3c70aaeb008f8e189355412795fcecead730e08b39e2f062b007cd258",
       "mounts": [
         {
           "target": "/work",
@@ -488,7 +486,7 @@
       "kind": "oci",
       "image": "ghcr.io/c0decave/axross-mcp-yara",
       "tag": "latest",
-      "digest": "sha256:c28aa0117e472cd47471dc651fd613e1a646ef4cefb2c67d0131c79c881f5044",
+      "digest": "sha256:45869291c822ef55b1b31d7e410ecdc1bbdaff6f85cd2d6b086f3730d60379ef",
       "mounts": [
         {
           "target": "/work",
