@@ -32,7 +32,7 @@ server's `PROVENANCE.md` lists the findings and the full patch as a diff.
 | [gitleaks](servers/gitleaks) | Code & secrets | **gitleaks** 8.30.1: secrets in files and in the whole git history, redacted by default | own server, gitleaks/gitleaks (built with Go 1.27) | none | `/work` |
 | [john](servers/john) | Passwords & crypto | **John the Ripper** jumbo (CPU): wordlist + rules, single, incremental; hashes of zip, rar, PDF, Office, SSH, KeePass files | own server, openwall/john | none | `/work` (optional) |
 | [nmap](servers/nmap) | Network recon | **Nmap** 7.95: TCP connect scans, service detection, NSE scripts | FuzzingLabs wrapper, Nmap (Debian) | full | - |
-| [nuclei](servers/nuclei) | Web | ProjectDiscovery **nuclei** 3.11.1 + nuclei-templates 10.5.1 | FuzzingLabs wrapper, projectdiscovery/nuclei | full | - |
+| [nuclei](servers/nuclei) | Web | ProjectDiscovery **nuclei** 3.11.1 + nuclei-templates 10.5.4 | FuzzingLabs wrapper, projectdiscovery/nuclei | full | - |
 | [sqlmap](servers/sqlmap) | Web | **sqlmap** 1.10.10: SQL injection detection, enumeration, dumps | FuzzingLabs wrapper, sqlmapproject/sqlmap | full | - |
 | [ffuf](servers/ffuf) | Web | **ffuf** 2.1.0 with five SecLists wordlists: directories, files, vhosts, parameters | FuzzingLabs wrapper, ffuf (Debian), SecLists | full | `/work` (optional) |
 | [dnstwist](servers/dnstwist) | OSINT | **dnstwist** 20250130: look-alike domains (offline) and their DNS records | own server, elceef/dnstwist | full (scan only) | - |

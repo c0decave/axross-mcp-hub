@@ -7,9 +7,13 @@
 | Commit | `0409a5435666f6381d9057807e949cf02d98e8db` (2026-01-27) |
 | Wrapper licence | MIT, Copyright (c) 2025 Fuzzing Labs (`LICENSES/FuzzingLabs-mcp-security-hub-MIT.txt`) |
 | Tool | ProjectDiscovery nuclei 3.11.1, release archive `nuclei_3.11.1_linux_<arch>.zip`, checked against the SHA-256 of the release's `nuclei_3.11.1_checksums.txt` (amd64 `ea63d4ae...5ab6`, arm64 `8044e3d9...bec07`) |
-| Templates | https://github.com/projectdiscovery/nuclei-templates at `79fb682760ab3d5b0e22afbb44709353cbebf023` (tag v10.5.1) |
+| Templates | https://github.com/projectdiscovery/nuclei-templates at `e7a2f7f0267cc447568b0463bf398a85685e6793` (tag v10.5.4) |
 | Tool licence | MIT (`LICENSES/nuclei-LICENSE.md`, `LICENSES/nuclei-templates-LICENSE.md`) |
 | Base image | `docker.io/library/debian:trixie-slim@sha256:62bd423aeee912639ca8ee681c2b762cb3e25137e0a92b20be455898a9f034ad` |
+
+## Updates
+
+- 2026-12-14: nuclei-templates v10.5.1 -> v10.5.4 (`e7a2f7f0267cc447568b0463bf398a85685e6793`, released 2026-12-04; taken before the 14-day rule by the maintainer's decision); nuclei 3.11.1 unchanged (still the latest release).
 
 ## Audit
 

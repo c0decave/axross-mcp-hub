@@ -7,8 +7,8 @@ ARG NUCLEI_VERSION=3.11.1
 # sha256 from the release's nuclei_3.11.1_checksums.txt
 ARG NUCLEI_SHA256_AMD64=ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6
 ARG NUCLEI_SHA256_ARM64=8044e3d9768ba0a744b2872c1a87e813006f013da97ca9f50f7661a4203bec07
-# nuclei-templates v10.5.1
-ARG TEMPLATES_COMMIT=79fb682760ab3d5b0e22afbb44709353cbebf023
+# nuclei-templates v10.5.4
+ARG TEMPLATES_COMMIT=e7a2f7f0267cc447568b0463bf398a85685e6793
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl git unzip \
  && rm -rf /var/lib/apt/lists/*
@@ -29,7 +29,7 @@ RUN git init -q /opt/nuclei-templates && cd /opt/nuclei-templates \
 FROM ${DEBIAN_IMAGE}
 LABEL org.opencontainers.image.source="https://github.com/c0decave/axross-mcp-hub" \
       org.opencontainers.image.title="axross-mcp-nuclei" \
-      org.opencontainers.image.description="nuclei 3.11.1 with nuclei-templates 10.5.1 and the FuzzingLabs nuclei MCP server (stdio)" \
+      org.opencontainers.image.description="nuclei 3.11.1 with nuclei-templates 10.5.4 and the FuzzingLabs nuclei MCP server (stdio)" \
       org.opencontainers.image.licenses="MIT"
 RUN apt-get update \
  && apt-get install -y --no-install-recommends python3=3.13.5-1 python3-venv=3.13.5-1 \
