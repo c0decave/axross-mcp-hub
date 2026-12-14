@@ -118,7 +118,7 @@
       "record": "servers/nuclei/PROVENANCE.md",
       "mcp_code": "servers/nuclei/src/server.py (734 lines), the whole MCP server of the image: FuzzingLabs mcp-security-hub web-security/nuclei-mcp/server.py at 0409a54, patched; the upstream file was read in full, its findings and the whole patch as a diff are in the record",
       "files": {
-        "Dockerfile": "ccc93ca7b156da0efce7f5c81979c2bc4fafc72bdb702c5b8d3f4ebc3961f8df",
+        "Dockerfile": "a59cc11fa73251f11c8dd0b113dcbb68a0b4912a4fae8377529d2f218e46b043",
         "requirements.txt": "6600fcd12e572d116ee52d6ddc83ad9ec2bcf768a23ccc7482b9a53cc67d209e",
         "src/server.py": "0aecf75273b0a54c0e5dd31eec09ead559d7ba7739e948fda9d0c4c37f7a5613"
       }
