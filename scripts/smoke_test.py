@@ -124,10 +124,15 @@ def load_module(path, name):
 
 
 def image_command(mcp, definition, name="smoke"):
-    """sandbox-ai's podman run line for DEFINITION: from its network plan (mcp.server_network, the one way a
-    sandbox-ai since 0.1.94 builds it), or from the definition itself for an older checkout."""
+    """What sandbox-ai runs for a connection of DEFINITION: mcp.connection_command of its network plan - the podman
+    run line, for a server with network behind mcp_egress.py's guard, which gives it its DNS (127.0.0.1) and its way
+    out (the bare run line has neither); for an older checkout its run line from the plan (mcp.server_network, since
+    0.1.94) or from the definition itself."""
     if hasattr(mcp, "server_network"):
-        return mcp.image_command(mcp.server_network(name, definition))
+        plan = mcp.server_network(name, definition)
+        if hasattr(mcp, "connection_command"):
+            return mcp.connection_command(plan)
+        return mcp.image_command(plan)
     return mcp.image_command(definition)
 
 
