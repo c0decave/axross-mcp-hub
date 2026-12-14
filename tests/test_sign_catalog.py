@@ -663,6 +663,26 @@ class SmokeWithSandboxAi(unittest.TestCase):
             else:
                 os.environ["XDG_CONFIG_HOME"] = before
 
+    def test_a_server_with_network_runs_behind_sandbox_ais_egress_guard(self):
+        """What sandbox-ai's bridge runs for each connection (mcp.connection_command): a server with network gets
+        its DNS (127.0.0.1) and its way out from mcp_egress.py's guard; the bare podman run line has neither, so
+        crt.sh was not resolved (CI runs of 354950e and cd78728)."""
+        smoke = load("smoke_test")
+        checkout = os.environ["SANDBOX_AI_CHECKOUT"]
+        before = os.environ.get("XDG_CONFIG_HOME")
+        try:
+            argv, _, _ = smoke.sandbox_ai_argv("sandbox-ai-podman", checkout, IMAGE, "full", [], {})
+            self.assertTrue(argv[1:4] == ["-I", str(Path(checkout) / "sandbox" / "mcp_egress.py"),
+                                          "--internal-egress-guard"], argv[:4])
+            self.assertEqual(argv[argv.index("--") + 1:argv.index("--") + 3], ["podman", "run"])
+            argv, _, _ = smoke.sandbox_ai_argv("sandbox-ai-podman", checkout, IMAGE, "none", [], {})
+            self.assertEqual(argv[:2], ["podman", "run"])  # (no network: no guard)
+        finally:
+            if before is None:
+                os.environ.pop("XDG_CONFIG_HOME", None)
+            else:
+                os.environ["XDG_CONFIG_HOME"] = before
+
     def test_the_run_lines_are_sandbox_ais(self):
         import hashlib
         import io
